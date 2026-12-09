@@ -535,9 +535,6 @@ const handleSubmit = async () => {
     await formRef.value.validate()
     submitting.value = true
 
-    // 模拟保存
-    // await new Promise(resolve => setTimeout(resolve, 1000))
-    // console.log(formData)
     await requirementStore.createRequirement(formData)
 
 

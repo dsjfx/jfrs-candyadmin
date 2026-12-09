@@ -5,8 +5,10 @@ export interface Blog {
   id: number | string;
   title: string;
   subtitle?: string;
+  topic?: string;
   subject: string;
   content: string;
+  mode: '1' | '2'; // 1: 层级模式, 2: 平铺模式
   summary?: string;
   coverImage?: string;
   status: 'draft' | 'published' | 'archived';
@@ -30,7 +32,9 @@ export interface BlogForm {
   title: string;
   subtitle: string;
   subject: `${EBlogType}` | null;
+  topic?: string;
   content: string;
+  mode: '1' | '2'; // 1: 层级模式, 2: 平铺模式
   summary?: string;
   coverImage?: string;
   coverThumbnail?: string;

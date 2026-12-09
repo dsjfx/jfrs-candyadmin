@@ -14,10 +14,23 @@
             <el-input v-model="formData.subtitle" placeholder="请输入子标题" size="large" clearable style="width:400px;" />
           </el-form-item>
 
+          <!-- 专题 -->
+          <el-form-item label="专题" prop="topic">
+            <el-input v-model="formData.topic" placeholder="请输入专题" size="large" clearable style="width:200px;" />
+          </el-form-item>
+
           <el-form-item label="类别" prop="subject">
             <el-select v-model="formData.subject" placeholder="请选择类型" clearable style="width: 100px;">
               <el-option v-for="subject in subjects" :key="subject.id" :label="subject.name" :value="subject.value" />
             </el-select>
+          </el-form-item>
+
+          <!-- 模式 -->
+          <el-form-item label="模式" prop="mode">
+            <el-radio-group v-model="formData.mode">
+              <el-radio value="1">层级</el-radio>
+              <el-radio value="2">平铺</el-radio>
+            </el-radio-group>
           </el-form-item>
 
           <!-- 地点 -->
@@ -177,8 +190,10 @@ const isEditMode = computed(() => !!route.params.id);
 const formData = reactive<BlogForm>({
   title: '',
   subtitle: '',
+  topic: '',
   subject: null,
   content: '',
+  mode: '1',
   summary: '',
   coverImage: '',
   location: '',
@@ -201,6 +216,9 @@ const rules: FormRules = {
   ],
   subject: [
     { required: true, message: '请选择类别', trigger: 'change' },
+  ],
+  mode: [
+    { required: true, message: '请选择模式', trigger: 'change' },
   ],
   content: [
     { required: true, message: '请输入内容', trigger: 'blur' },
@@ -305,7 +323,9 @@ const fetchBlogDetail = async () => {
       status: blog.status,
       isTop: blog.isTop,
       isComment: blog.isComment,
-      publishedAt: blog.publishedAt || null
+      publishedAt: blog.publishedAt || null,
+      topic: blog.topic || '',
+      mode: blog.mode ? `${blog.mode}` : '1',
     });
 
     // 由于标签和博客是多对多关系，所以需要单独处理
