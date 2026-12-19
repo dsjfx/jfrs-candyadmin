@@ -388,7 +388,8 @@ const formData = reactive({
   startDate: '',
   endDate: '',
   // attachments: [] as string[],
-  actualHours: 0
+  actualHours: 0,
+  id: -1 as string | number,
 })
 
 // ============ 表单验证 ============
@@ -499,23 +500,23 @@ const handleCreate = () => {
   dialog.visible = true
 }
 
-const handleEdit = (row: any) => {
+const handleEdit = (row: unknown) => {
   dialog.mode = 'edit'
   dialog.title = '编辑需求'
   Object.assign(formData, row)
   dialog.visible = true
 }
 
-const handleView = (row: any) => {
+const handleView = (row: unknown) => {
   dialog.mode = 'view'
   dialog.title = '需求详情'
   Object.assign(formData, row)
   dialog.visible = true
 }
 
-const handleDelete = async (row: any) => {
+const handleDelete = async (row: unknown) => {
   try {
-    await ElMessageBox.confirm(`确定要删除需求 "${row.name}" 吗？`, '提示', {
+    await ElMessageBox.confirm(`确定要删除需求 "${(row as { name: string }).name}" 吗？`, '提示', {
       type: 'warning'
     })
     // 模拟删除
@@ -530,26 +531,46 @@ const handleDelete = async (row: any) => {
 
 const handleSubmit = async () => {
   if (!formRef.value) return
+  if (submitting.value) return
 
   try {
     await formRef.value.validate()
     submitting.value = true
 
-    await requirementStore.createRequirement(formData)
-
-
     if (dialog.mode === 'create') {
-      ElMessage.success('创建成功')
-    } else {
-      ElMessage.success('更新成功')
+      await createRequirement()
+    } else if (dialog.mode === 'edit') {
+      await updateRequirement()
     }
 
+  } catch (error) {
+    console.error('操作失败:', error)
+  } finally {
+    submitting.value = false
+  }
+}
+
+const createRequirement = async () => {
+  try {
+    await requirementStore.createRequirement(formData)
+    ElMessage.success('创建成功')
     dialog.visible = false
     fetchRequirements()
   } catch (error) {
-    console.error('保存失败:', error)
-  } finally {
-    submitting.value = false
+    console.error('创建失败:', error)
+    ElMessage.error('创建失败')
+  }
+}
+
+const updateRequirement = async () => {
+  try {
+    await requirementStore.updateRequirement(formData.id, formData)
+    ElMessage.success('更新成功')
+    dialog.visible = false
+    fetchRequirements()
+  } catch (error) {
+    console.error('更新失败:', error)
+    ElMessage.error('更新失败')
   }
 }
 
@@ -557,8 +578,8 @@ const handleExport = () => {
   ElMessage.info('导出功能开发中')
 }
 
-const handleSelectionChange = (selection: any[]) => {
-  selectedIds.value = selection.map(item => item.id)
+const handleSelectionChange = (selection: unknown[]) => {
+  selectedIds.value = selection.map(item => (item as { id: string }).id)
 }
 
 const handleSizeChange = (size: number) => {

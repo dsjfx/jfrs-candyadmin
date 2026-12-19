@@ -40,7 +40,8 @@
 
           <!-- 内容 -->
           <el-form-item label="内容" prop="content">
-            <RichEditor v-model="formData.content" />
+            <WangEditor v-if="editMode === 1" v-model="formData.content" />
+            <RichEditor v-else v-model="formData.content" />
           </el-form-item>
 
           <!-- 摘要 -->
@@ -162,6 +163,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
 import type { FormInstance, FormRules } from 'element-plus';
 import RichEditor from '@/components/ui/RichEditor.vue';
+import WangEditor from '@/components/ui/WangEditor.vue';
 import ImageUpload from '@/components/ui/ImageUpload.vue';
 import { useBlogStore } from '@/stores/blog';
 import { useTagStore } from '@/stores/tag';
@@ -184,6 +186,7 @@ const visibilityRole = ref(false);
 const commentRole = ref<boolean>(false);
 const photos = ref<Photo[]>([]);
 const showLocation = computed(() => formData.subject === 'times');
+const editMode = ref<1 | 2>(1);
 
 const isEditMode = computed(() => !!route.params.id);
 

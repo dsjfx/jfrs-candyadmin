@@ -10,8 +10,12 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
+    "@rohanyeole/ray-editor": "^2.0.11",
+    "@rohanyeole/ray-editor-vue": "^2.0.1",
     "@vueup/vue-quill": "1.0.0-alpha.40",
     "@vueuse/core": "^14.1.0",
+    "@wangeditor/editor": "^5.1.23",
+    "@wangeditor/editor-for-vue": "^5.1.12",
     "axios": "^1.13.2",
     "cropperjs": "1.5.12",
     "dayjs": "^1.11.19",
@@ -21,8 +25,10 @@
     "marked": "^17.0.1",
     "pinia": "^3.0.4",
     "pinyin-pro": "^3.28.0",
+    "ueditor-plus-main": "^4.5.0",
     "vue": "^3.5.26",
     "vue-router": "^4.6.4",
+    "vue-ueditor-wrap": "~3.0.8",
     "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
