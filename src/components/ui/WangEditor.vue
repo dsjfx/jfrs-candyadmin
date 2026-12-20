@@ -203,19 +203,23 @@ const defaultToolbarKeys = [
     menuKeys: [                // 必填，下级菜单 key
       'insertImage',
       'uploadImage',
-      'viewImageLink',
-      'deleteImage',
-      'editImage',
-      'imageWidth30',
-      'imageWidth50',
-      'imageWidth100',
+      // 'viewImageLink',
+      // 'deleteImage',
+      // 'editImage',
+      // 'imageWidth30',
+      // 'imageWidth50',
+      // 'imageWidth100',
     ],
   },
   // 视频组（含插入/上传）
   {
     key: 'group-video',
     title: '视频',
-    menuKeys: ['insertVideo', 'uploadVideo', 'editVideoSize'],
+    menuKeys: [
+      'insertVideo',
+      'uploadVideo',
+      // 'editVideoSize',
+    ],
   },
   'insertTable',         // 插入表格
   'emotion',             // 表情
